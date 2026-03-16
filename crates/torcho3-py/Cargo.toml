@@ -1,0 +1,12 @@
+[package]
+name = "torcho3-py"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "_torcho3"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3.workspace = true
+torcho3-kernels = { path = "../torcho3-kernels" }

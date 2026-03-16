@@ -1,0 +1,32 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "torcho3"
+version = "0.0.1"
+description = "Rust-based GPU kernel library with PyTorch bindings"
+requires-python = ">=3.10"
+dependencies = [
+    "torch >= 2.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "pytest",
+    "maturin>=1.7,<2",
+]
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+manifest-path = "crates/torcho3-py/Cargo.toml"
+module-name = "torcho3._torcho3"
+python-source = "."
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

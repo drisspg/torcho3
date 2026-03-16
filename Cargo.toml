@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/torcho3-kernels",
+    "crates/torcho3-py",
+]
+
+[workspace.dependencies]
+pyo3 = { version = "0.23", features = ["extension-module"] }
