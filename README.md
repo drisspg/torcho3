@@ -23,14 +23,14 @@ On the Python side, functions are wrapped as `torch.library.custom_op` so they i
 - Python >= 3.10
 - PyTorch >= 2.5
 - [maturin](https://www.maturin.rs/) >= 1.7
-- For GPU kernels: CUDA 13.2, LLVM 21 with MLIR, SM80+ GPU
+- For GPU kernels: CUDA 13.0+, LLVM 21 with MLIR, SM80+ GPU
 
 ## Install
 
 ```bash
 # Create a venv and install nightly PyTorch
 uv venv -p 3.13 ~/.venvs/torcho3
-VIRTUAL_ENV=~/.venvs/torcho3 uv pip install --pre torch --index-url https://download.pytorch.org/whl/nightly/cu126
+VIRTUAL_ENV=~/.venvs/torcho3 uv pip install --pre torch --index-url https://download.pytorch.org/whl/nightly/cu130
 VIRTUAL_ENV=~/.venvs/torcho3 uv pip install "maturin>=1.7,<2" pytest
 
 # Build and install in editable mode
